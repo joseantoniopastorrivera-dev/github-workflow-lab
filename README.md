@@ -1,23 +1,96 @@
-# github-workflow-lab
+<p align="center">
+  <img src="docs/assets/header.svg" alt="GitHub Workflow Lab: branches, pull requests and CI with git and gh" width="100%">
+</p>
 
-Laboratorio para practicar el flujo de trabajo de GitHub: ramas, issues, pull requests y merges, usando `git` y la CLI `gh`.
+<p align="center"><b>A lab for practising branches, issues, pull requests and CI with <code>git</code> and the <code>gh</code> CLI.</b></p>
 
-## Qué hay aquí
+```text
+   BRANCH        COMMIT          PR             CI            MERGE
+ +-------+     +-------+     +-------+     +-------+     +----------+
+ | from  | --> | ~100  | --> | clear | --> |  all  | --> | Merge #N |
+ | main  |     | lines |     | body  |     | green |     | + delete |
+ +-------+     +-------+     +-------+     +-------+     +----------+
+```
 
-- `README.md`: este archivo.
-- `LICENSE`: licencia MIT.
-- `.gitignore`: archivos que no se suben.
-- `docs/chuleta-git-gh.md`: comandos de git y gh usados en el laboratorio.
-- `.github/workflows/markdown-lint.yml`: revisión automática del formato de los Markdown.
+---
 
-## Flujo de trabajo
+## Getting started
 
-1. Crear una rama desde `main` con un nombre que diga qué hace: `docs/...`, `ci/...`, `feat/...`.
-2. Hacer commits pequeños con mensajes en español (`tipo: qué cambia`).
-3. Subir la rama y abrir una pull request con `gh pr create`.
-4. Revisar el diff y mergear con `gh pr merge`.
-5. Borrar la rama y volver a `main` con `git pull`.
+```powershell
+gh repo clone joseantoniopastorrivera-dev/github-workflow-lab
+cd github-workflow-lab
+```
 
-## Estado
+Every command used in the workflow is listed in the [git and gh cheat sheet](docs/chuleta-git-gh.md).
 
-En construcción: cada cambio entra por una rama y una pull request.
+---
+
+## Workflow
+
+| Step | What happens | Key principle |
+| --- | --- | --- |
+| Branch | Create a branch from `main`, hyphenated and without slashes: `docs-readme-showcase` | One change per branch |
+| Commit | Small conventional commits in English: `docs(readme): add the header image` | About 100 lines per commit |
+| Pull request | `gh pr create --fill --base main`, with a body covering what, why, how it was tested and what is out of scope | The body is the review guide |
+| CI | `gh pr checks <n> --watch --fail-fast` | Merge only when every check passes |
+| Merge | Merge commit with a custom subject, then delete the branch | History readable from `git log --oneline` |
+
+<details>
+<summary><b>Merge command</b></summary>
+
+```powershell
+gh pr merge <n> --merge --delete-branch --subject "Merge #<n>: <summary>" --body "<pull request title>"
+git switch main
+git pull
+```
+
+`--merge` keeps every commit in the history. Squash and `--auto` are never used.
+
+</details>
+
+---
+
+## Code review
+
+Every review comment starts with its severity:
+
+| Label | Meaning | Blocks the merge |
+| --- | --- | --- |
+| **Critical:** | Something is broken: a bug, lost data, a committed secret | Yes |
+| **Required:** | Must change before merging, even if nothing breaks | Yes |
+| **Optional:** | A suggested improvement; the author decides | No |
+| **Nit:** | A minor style detail | No |
+| **FYI:** | Information only | No |
+| **praise:** | Something done well that is worth repeating | No |
+
+---
+
+## Repository layout
+
+<details>
+<summary><b>Files and folders</b></summary>
+
+| Path | Purpose |
+| --- | --- |
+| `docs/chuleta-git-gh.md` | git and gh cheat sheet used in the lab |
+| `docs/assets/header.svg` | README header image |
+| `.github/workflows/markdown-lint.yml` | Markdown lint on every pull request |
+| `.markdownlint.jsonc` | Lint rules |
+| `.gitignore` | Files that are never committed |
+| `LICENSE` | MIT licence |
+
+</details>
+
+---
+
+## Maintainer
+
+| | Name | GitHub | Role |
+| --- | --- | --- | --- |
+| <img src="https://github.com/joseantoniopastorrivera-dev.png?size=120" width="60" height="60" alt="José Antonio Pastor Rivera"> | **José Antonio Pastor Rivera** | [@joseantoniopastorrivera-dev](https://github.com/joseantoniopastorrivera-dev) | Creator |
+
+---
+
+## License
+
+MIT. See [LICENSE](LICENSE).
