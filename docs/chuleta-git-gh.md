@@ -1,54 +1,58 @@
-# Chuleta de git y gh
+# git and gh cheat sheet
 
-Comandos usados en este laboratorio, en el orden en que aparecen en el flujo de trabajo.
+The commands used in this lab, in the order the workflow uses them.
 
-## Crear el repositorio
+## Create the repository
 
 ```powershell
 git init -b main
 git add .
-git commit -m "chore: estructura inicial"
+git commit -m "chore: add the initial structure"
 gh repo create github-workflow-lab --public --source . --push
 ```
 
-`--source .` usa la carpeta actual y `--push` sube `main` en el mismo paso.
+`--source .` uses the current folder, and `--push` pushes `main` in the same step.
 
 ## Issues
 
 ```powershell
-gh issue create --title "Título" --body "Descripción"
-gh issue close 1 --reason completed --comment "Hecho"
+gh issue create --title "Title" --body "Description"
+gh issue close 1 --reason completed --comment "Done"
 gh issue list --state all
 ```
 
-## Ramas y pull requests
+## Branches and pull requests
+
+Branch names use hyphens, never slashes: a slash made GitHub return error 500.
 
 ```powershell
-git switch -c docs/mi-cambio          # crea la rama y se cambia a ella
+git switch -c docs-my-change          # create the branch and switch to it
 git add README.md
-git commit -m "docs: qué cambia"
-git push -u origin docs/mi-cambio     # -u enlaza la rama local con la remota
-gh pr create --base main --title "docs: qué cambia" --body "Por qué"
-gh pr checks 3 --watch                # espera a la CI
-gh pr merge 3 --merge --delete-branch # merge commit y borra la rama remota
+git commit -m "docs(readme): describe the change"
+git push -u origin docs-my-change     # -u links the local branch to the remote one
+gh pr create --fill --base main       # --title and --body-file when the body needs the template
+gh pr checks 3 --watch --fail-fast    # wait for CI; stop at the first failure
+gh pr merge 3 --merge --delete-branch --subject "Merge #3: describe the change" --body "docs(readme): describe the change"
 git switch main
 git pull
 ```
 
-## Commits con coautor
+`--merge` keeps every commit in the history, and the custom subject keeps `git log --oneline` readable. Never use `--auto`.
 
-Se añade una línea `Co-authored-by` al final del mensaje, separada por una línea en blanco:
+## Co-authored commits
+
+Add a `Co-authored-by` line at the end of the message, after a blank line:
 
 ```text
-docs: añade la chuleta de git y gh
+docs: add the git and gh cheat sheet
 
-Co-authored-by: Nombre <id+usuario@users.noreply.github.com>
+Co-authored-by: Name <id+user@users.noreply.github.com>
 ```
 
-El email debe ser uno que GitHub asocie a la cuenta del coautor. El noreply se obtiene con `gh api users/<usuario> --jq .id`.
+The email must be one GitHub links to the co-author's account. Get the noreply address with `gh api users/<user> --jq .id`.
 
-## Cuando falla la CI
+## When CI fails
 
-1. `gh pr checks <n>` para ver qué job falla.
-2. `gh run view <id> --log-failed` para leer el error.
-3. Se corrige en la misma rama, se hace commit y push, y la PR se actualiza sola.
+1. `gh pr checks <n>` shows which job fails.
+2. `gh run view <id> --log-failed` prints the error.
+3. Fix it on the same branch, then commit and push: the pull request updates itself.
