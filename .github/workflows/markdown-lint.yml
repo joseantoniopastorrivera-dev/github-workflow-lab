@@ -1,4 +1,4 @@
-name: Revisión de Markdown
+name: Markdown lint
 
 on:
   pull_request:
