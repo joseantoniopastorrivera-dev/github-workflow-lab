@@ -26,10 +26,12 @@ LABEL_RE = re.compile(
     re.IGNORECASE,
 )
 CANONICAL = {label.lower(): label for label in LABELS}
+SEARCH_LIMIT = 1000
 
 QUERY = """
 query($q: String!, $after: String) {
   search(query: $q, type: ISSUE, first: 50, after: $after) {
+    issueCount
     pageInfo { hasNextPage endCursor }
     nodes {
       ... on PullRequest {
@@ -39,9 +41,9 @@ query($q: String!, $after: String) {
         createdAt
         mergedAt
         repository { name }
-        reviews(first: 50) { nodes { body } }
-        reviewThreads(first: 100) { nodes { comments(first: 1) { nodes { body } } } }
-        comments(first: 100) { nodes { body } }
+        reviews(first: 100) { totalCount nodes { body } }
+        reviewThreads(first: 100) { totalCount nodes { comments(first: 1) { nodes { body } } } }
+        comments(first: 100) { totalCount nodes { body } }
       }
     }
   }
@@ -74,6 +76,12 @@ def pr_bodies(node):
         yield comment["body"]
 
 
+def truncated(node):
+    """Return the connections of a PR that hold more items than were fetched."""
+    return [name for name in ("reviews", "reviewThreads", "comments")
+            if node[name]["totalCount"] > len(node[name]["nodes"])]
+
+
 def parse_time(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
@@ -95,6 +103,10 @@ def pr_record(node):
     }
 
 
+def warn(message):
+    print(f"warning: {message}", file=sys.stderr)
+
+
 def fetch_nodes(search):
     """Yield every pull request node of the search, page by page."""
     after = None
@@ -104,6 +116,8 @@ def fetch_nodes(search):
             cmd += ["-f", f"after={after}"]
         out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=True).stdout
         result = json.loads(out)["data"]["search"]
+        if after is None and result["issueCount"] > SEARCH_LIMIT:
+            warn(f"{result['issueCount']} pull requests match, but search returns only {SEARCH_LIMIT}")
         yield from result["nodes"]
         if not result["pageInfo"]["hasNextPage"]:
             return
@@ -164,7 +178,11 @@ def main(argv=None):
     parser.add_argument("--csv", action="store_true", help="print one CSV row per pull request")
     args = parser.parse_args(argv)
 
-    records = [pr_record(node) for node in fetch_nodes("author:@me is:pr is:merged")]
+    records = []
+    for node in fetch_nodes("author:@me is:pr is:merged"):
+        for name in truncated(node):
+            warn(f"{node['repository']['name']}#{node['number']} has more {name} than were read")
+        records.append(pr_record(node))
     sys.stdout.reconfigure(encoding="utf-8")
     if args.csv:
         write_csv(records, sys.stdout)
