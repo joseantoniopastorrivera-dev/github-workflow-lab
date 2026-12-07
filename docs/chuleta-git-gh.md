@@ -21,6 +21,18 @@ gh issue close 1 --reason completed --comment "Done"
 gh issue list --state all
 ```
 
+### Closing reasons
+
+Closing keeps an issue in the history; its reason says how it ended.
+
+| Reason | When | Command | Example |
+| --- | --- | --- | --- |
+| Completed | A pull request fixes it | `Closes #N` in the pull request body; the merge closes the issue | #17 |
+| Not planned | Nobody will work on it | `gh issue close N --reason "not planned" --comment "Why"` | #18 |
+| Duplicate | Another issue already covers it | `gh issue close N --duplicate-of M` | #19 |
+
+`gh issue view N --json state,stateReason` shows both fields: `state` says whether the issue is open, and `stateReason` says why it closed.
+
 ## Branches and pull requests
 
 Branch names use hyphens, never slashes: a slash made GitHub return error 500.
