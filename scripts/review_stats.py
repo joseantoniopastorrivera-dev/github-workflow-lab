@@ -114,7 +114,10 @@ def fetch_nodes(search):
         cmd = ["gh", "api", "graphql", "-f", f"query={QUERY}", "-f", f"q={search}"]
         if after:
             cmd += ["-f", f"after={after}"]
-        out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        try:
+            out = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=True).stdout
+        except subprocess.CalledProcessError as err:
+            sys.exit(f"gh failed: {err.stderr.strip()}")
         result = json.loads(out)["data"]["search"]
         if after is None and result["issueCount"] > SEARCH_LIMIT:
             warn(f"{result['issueCount']} pull requests match, but search returns only {SEARCH_LIMIT}")
