@@ -63,7 +63,7 @@ Every review comment starts with its severity:
 | **FYI:** | Information only | No |
 | **praise:** | Something done well that is worth repeating | No |
 
-Publish every review on its pull request before merging, either inline with `/code-review --comment <n>` or as one summary comment with one finding per line. `scripts/review_stats.py` counts the labels of every merged pull request you authored:
+Publish every review on its pull request before merging, either inline with `/code-review --comment <n>` or as one summary comment with one finding per line. Open every comment with one of the labels above: the script ignores other prefixes, such as the `Important:` that `/code-review` writes by default. `scripts/review_stats.py` counts the labels of every merged pull request you authored:
 
 ```powershell
 python scripts/review_stats.py        # Markdown report by repository and month
