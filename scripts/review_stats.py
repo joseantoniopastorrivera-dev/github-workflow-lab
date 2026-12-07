@@ -19,9 +19,10 @@ LABELS = ["Critical", "Required", "Optional", "Nit", "FYI", "praise"]
 BLOCKING = {"Critical", "Required"}
 
 # A finding is a line that starts with a label, optionally after a list bullet
-# and optionally in bold: "Nit: x", "- **Required:** x", "**Critical**: x".
+# or number and optionally in bold: "Nit: x", "- **Required:** x",
+# "1. **Critical**: x".
 LABEL_RE = re.compile(
-    r"^\s*(?:[-*]\s+)?(?:\*\*)?(" + "|".join(LABELS) + r")(?::\*\*|\*\*:|:)",
+    r"^\s*(?:(?:[-*+]|\d+[.)])\s+)?(?:\*\*)?(" + "|".join(LABELS) + r")(?::\*\*|\*\*:|:)",
     re.IGNORECASE,
 )
 CANONICAL = {label.lower(): label for label in LABELS}
