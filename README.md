@@ -63,6 +63,15 @@ Every review comment starts with its severity:
 | **FYI:** | Information only | No |
 | **praise:** | Something done well that is worth repeating | No |
 
+Publish every review on its pull request before merging, either inline with `/code-review --comment <n>` or as one summary comment with one finding per line. Open every comment with one of the labels above: the script ignores other prefixes, such as the `Important:` that `/code-review` writes by default. `scripts/review_stats.py` counts the labels of every merged pull request you authored:
+
+```powershell
+python scripts/review_stats.py        # Markdown report by repository and month
+python scripts/review_stats.py --csv  # one row per pull request
+```
+
+The script needs only Python 3 and a signed-in `gh`. It reads reviews, inline comments and conversation comments, and counts a line when it starts with a label, with or without a bullet or bold.
+
 ---
 
 ## Repository layout
@@ -74,7 +83,10 @@ Every review comment starts with its severity:
 | --- | --- |
 | `docs/chuleta-git-gh.md` | git and gh cheat sheet used in the lab |
 | `docs/assets/header.svg` | README header image |
+| `scripts/review_stats.py` | Code review statistics by severity label |
+| `tests/` | pytest suite for the statistics script |
 | `.github/workflows/markdown-lint.yml` | Markdown lint on every pull request |
+| `.github/workflows/tests.yml` | pytest on every pull request |
 | `.markdownlint.jsonc` | Lint rules |
 | `.gitignore` | Files that are never committed |
 | `LICENSE` | MIT licence |
