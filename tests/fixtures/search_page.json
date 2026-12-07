@@ -16,7 +16,7 @@
           "reviewThreads": { "nodes": [
             { "comments": { "nodes": [
               { "body": "**Critical:** this loop never ends on a blank line" },
-              { "body": "Fixed in the next commit." }
+              { "body": "FYI: fixed in the next commit" }
             ] } }
           ] },
           "comments": { "nodes": [

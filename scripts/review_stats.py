@@ -40,7 +40,7 @@ query($q: String!, $after: String) {
         mergedAt
         repository { name }
         reviews(first: 50) { nodes { body } }
-        reviewThreads(first: 100) { nodes { comments(first: 50) { nodes { body } } } }
+        reviewThreads(first: 100) { nodes { comments(first: 1) { nodes { body } } } }
         comments(first: 100) { nodes { body } }
       }
     }
@@ -60,11 +60,15 @@ def find_labels(text):
 
 
 def pr_bodies(node):
-    """Yield every review, inline comment and conversation comment body of a PR."""
+    """Yield every review, inline finding and conversation comment body of a PR.
+
+    Only the first comment of each inline thread is a finding: later ones are
+    replies such as "FYI: fixed in abc123" and are skipped.
+    """
     for review in node["reviews"]["nodes"]:
         yield review["body"]
     for thread in node["reviewThreads"]["nodes"]:
-        for comment in thread["comments"]["nodes"]:
+        for comment in thread["comments"]["nodes"][:1]:
             yield comment["body"]
     for comment in node["comments"]["nodes"]:
         yield comment["body"]
