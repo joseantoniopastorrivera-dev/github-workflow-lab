@@ -1,7 +1,11 @@
 {
   "data": {
     "search": {
-      "pageInfo": { "hasNextPage": false, "endCursor": "Y3Vyc29yOjI=" },
+      "issueCount": 3,
+      "pageInfo": {
+        "hasNextPage": false,
+        "endCursor": "Y3Vyc29yOjI="
+      },
       "nodes": [
         {
           "number": 7,
@@ -9,19 +13,42 @@
           "url": "https://github.com/example/java-programming/pull/7",
           "createdAt": "2026-11-02T10:00:00Z",
           "mergedAt": "2026-11-02T16:00:00Z",
-          "repository": { "name": "java-programming" },
-          "reviews": { "nodes": [
-            { "body": "Review summary\n\n- **Required:** add a test for the empty file\n- Nit: rename `tmp`\n- praise: clear method names" }
-          ] },
-          "reviewThreads": { "nodes": [
-            { "comments": { "nodes": [
-              { "body": "**Critical:** this loop never ends on a blank line" },
-              { "body": "FYI: fixed in the next commit" }
-            ] } }
-          ] },
-          "comments": { "nodes": [
-            { "body": "FYI: CI is green on Windows too" }
-          ] }
+          "repository": {
+            "name": "java-programming"
+          },
+          "reviews": {
+            "totalCount": 1,
+            "nodes": [
+              {
+                "body": "Review summary\n\n- **Required:** add a test for the empty file\n- Nit: rename `tmp`\n- praise: clear method names"
+              }
+            ]
+          },
+          "reviewThreads": {
+            "totalCount": 1,
+            "nodes": [
+              {
+                "comments": {
+                  "nodes": [
+                    {
+                      "body": "**Critical:** this loop never ends on a blank line"
+                    },
+                    {
+                      "body": "FYI: fixed in the next commit"
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "comments": {
+            "totalCount": 1,
+            "nodes": [
+              {
+                "body": "FYI: CI is green on Windows too"
+              }
+            ]
+          }
         },
         {
           "number": 3,
@@ -29,12 +56,25 @@
           "url": "https://github.com/example/github-workflow-lab/pull/3",
           "createdAt": "2026-12-01T09:00:00Z",
           "mergedAt": "2026-12-01T11:00:00Z",
-          "repository": { "name": "github-workflow-lab" },
-          "reviews": { "nodes": [] },
-          "reviewThreads": { "nodes": [] },
-          "comments": { "nodes": [
-            { "body": "Optional: shrink the SVG\nThe word Nit: in the middle of a line does not count." }
-          ] }
+          "repository": {
+            "name": "github-workflow-lab"
+          },
+          "reviews": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "reviewThreads": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 150,
+            "nodes": [
+              {
+                "body": "Optional: shrink the SVG\nThe word Nit: in the middle of a line does not count."
+              }
+            ]
+          }
         },
         {
           "number": 9,
@@ -42,10 +82,21 @@
           "url": "https://github.com/example/python-programming/pull/9",
           "createdAt": "2026-12-03T08:00:00Z",
           "mergedAt": "2026-12-04T08:00:00Z",
-          "repository": { "name": "python-programming" },
-          "reviews": { "nodes": [] },
-          "reviewThreads": { "nodes": [] },
-          "comments": { "nodes": [] }
+          "repository": {
+            "name": "python-programming"
+          },
+          "reviews": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "reviewThreads": {
+            "totalCount": 0,
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 0,
+            "nodes": []
+          }
         }
       ]
     }

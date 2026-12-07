@@ -1,5 +1,6 @@
 import io
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -38,6 +39,20 @@ def test_pr_record_counts_reviews_threads_and_comments(records):
     assert first["counts"] == {"Required": 1, "Nit": 1, "praise": 1, "Critical": 1, "FYI": 1}
     assert first["month"] == "2026-11"
     assert first["hours_to_merge"] == 6.0
+
+
+def test_truncated_reports_connections_with_unread_items():
+    nodes = json.loads(FIXTURE.read_text(encoding="utf-8"))["data"]["search"]["nodes"]
+    assert [review_stats.truncated(node) for node in nodes] == [[], ["comments"], []]
+
+
+def test_fetch_nodes_warns_past_search_limit(monkeypatch, capsys):
+    page = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    page["data"]["search"]["issueCount"] = 1500
+    fake = subprocess.CompletedProcess([], 0, stdout=json.dumps(page))
+    monkeypatch.setattr(review_stats.subprocess, "run", lambda *args, **kwargs: fake)
+    assert len(list(review_stats.fetch_nodes("any"))) == 3
+    assert "1500 pull requests match" in capsys.readouterr().err
 
 
 def test_summary_tables_and_blocking_list(records):
