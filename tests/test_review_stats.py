@@ -55,6 +55,14 @@ def test_fetch_nodes_warns_past_search_limit(monkeypatch, capsys):
     assert "1500 pull requests match" in capsys.readouterr().err
 
 
+def test_fetch_nodes_exits_with_gh_error(monkeypatch):
+    def fail(*args, **kwargs):
+        raise subprocess.CalledProcessError(1, "gh", stderr="To get started with GitHub CLI, please run:  gh auth login\n")
+    monkeypatch.setattr(review_stats.subprocess, "run", fail)
+    with pytest.raises(SystemExit, match="gh failed: To get started"):
+        list(review_stats.fetch_nodes("any"))
+
+
 def test_summary_tables_and_blocking_list(records):
     report = review_stats.summary(records)
     assert "- Merged pull requests: 3" in report
