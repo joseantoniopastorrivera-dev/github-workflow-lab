@@ -23,6 +23,14 @@ cd github-workflow-lab
 
 Every command used in the workflow is listed in the [git and gh cheat sheet](docs/chuleta-git-gh.md).
 
+Run the same checks as CI before you push:
+
+```powershell
+pip install pytest
+python -m pytest -q
+npx markdownlint-cli2 "**/*.md"
+```
+
 ---
 
 ## Workflow
@@ -31,7 +39,7 @@ Every command used in the workflow is listed in the [git and gh cheat sheet](doc
 | --- | --- | --- |
 | Branch | Create a branch from `main`, hyphenated and without slashes: `docs-readme-showcase` | One change per branch |
 | Commit | Small conventional commits in English: `docs(readme): add the header image` | About 100 lines per commit |
-| Pull request | `gh pr create --fill --base main`, with a body covering what, why, how it was tested and what is out of scope | The body is the review guide |
+| Pull request | `gh pr create --fill --base main`, or `--title` and `--body-file` when the body needs the template's sections: what changes, why, how it was tested, out of scope and before merging | The body is the review guide |
 | CI | `gh pr checks <n> --watch --fail-fast` | Merge only when every check passes |
 | Merge | Merge commit with a custom subject, then delete the branch | History readable from `git log --oneline` |
 
@@ -85,9 +93,13 @@ The script needs only Python 3 and a signed-in `gh`. It reads reviews, inline co
 | `docs/assets/header.svg` | README header image |
 | `scripts/review_stats.py` | Code review statistics by severity label |
 | `tests/` | pytest suite for the statistics script |
-| `.github/workflows/markdown-lint.yml` | Markdown lint on every pull request |
-| `.github/workflows/tests.yml` | pytest on every pull request |
+| `tests/fixtures/` | Sample `gh` search response for the tests |
+| `.github/ISSUE_TEMPLATE/` | Bug report form; blank issues stay enabled |
+| `.github/pull_request_template.md` | Pull request body sections |
+| `.github/workflows/markdown-lint.yml` | Markdown lint on every pull request and push to `main` |
+| `.github/workflows/tests.yml` | pytest on every pull request and push to `main` |
 | `.markdownlint.jsonc` | Lint rules |
+| `CLAUDE.md` | Working rules for Claude Code sessions |
 | `.gitignore` | Files that are never committed |
 | `LICENSE` | MIT licence |
 
