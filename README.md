@@ -21,7 +21,7 @@ gh repo clone joseantoniopastorrivera-dev/github-workflow-lab
 cd github-workflow-lab
 ```
 
-Every command used in the workflow is listed in the [git and gh cheat sheet](docs/chuleta-git-gh.md).
+The [git and gh cheat sheet](docs/chuleta-git-gh.md) lists every command the workflow uses.
 
 Run the same checks as CI before you push:
 
@@ -52,7 +52,7 @@ git switch main
 git pull
 ```
 
-`--merge` keeps every commit in the history. Squash and `--auto` are never used.
+`--merge` keeps every commit in the history. Never squash or use `--auto`.
 
 </details>
 
